@@ -132,12 +132,12 @@ export const otherPage = () =>
         <ul>
           <li>
             <a href="https://zufang.ababtools.com" target="_blank" rel="noopener noreferrer">
-              https://zufang.ababtools.com
+              城市租房生存指南
             </a>
           </li>
           <li>
             <a href="https://bk.0x0.cat" target="_blank" rel="noopener noreferrer">
-              https://bk.0x0.cat
+              互联网沟通指北 · BeKind
             </a>
           </li>
         </ul>
