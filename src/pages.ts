@@ -140,6 +140,11 @@ export const otherPage = () =>
               互联网沟通指北 · BeKind
             </a>
           </li>
+          <li>
+            <a href="https://r0exper.github.io/say-it-well/" target="_blank" rel="noopener noreferrer">
+              好好说话｜网络热梗表达词典与沟通指南
+            </a>
+          </li>
         </ul>
       </div>`,
   )
