@@ -218,8 +218,17 @@ main > :not(.post-list):not(.reading-progress),
 }
 
 .site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
+}
+
+.site-runtime {
+  font-variant-numeric: tabular-nums;
 }
 
 /* hero / headings */

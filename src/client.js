@@ -115,3 +115,19 @@ if (quoteEl) {
     }
   })()
 }
+
+const runtimeEl = document.querySelector('[data-runtime]')
+if (runtimeEl) {
+  const since = Date.parse(runtimeEl.dataset.since ?? '')
+  if (!Number.isNaN(since)) {
+    const tick = () => {
+      const seconds = Math.max(0, Math.floor((Date.now() - since) / 1000))
+      const days = Math.floor(seconds / 86400)
+      const hours = Math.floor((seconds % 86400) / 3600)
+      const minutes = Math.floor((seconds % 3600) / 60)
+      runtimeEl.textContent = `已运行 ${days} 天 ${hours} 小时 ${minutes} 分 ${seconds % 60} 秒`
+    }
+    tick()
+    setInterval(tick, 1000)
+  }
+}

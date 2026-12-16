@@ -7,6 +7,15 @@ import css from './style.css?inline'
 export const SITE = {
   title: '每日一句名言',
   description: '记录想法的地方',
+  since: '2023-06-12T00:00:00+08:00',
+}
+
+const formatUptime = (since: number) => {
+  const seconds = Math.max(0, Math.floor((Date.now() - since) / 1000))
+  const days = Math.floor(seconds / 86400)
+  const hours = Math.floor((seconds % 86400) / 3600)
+  const minutes = Math.floor((seconds % 3600) / 60)
+  return `${days} 天 ${hours} 小时 ${minutes} 分 ${seconds % 60} 秒`
 }
 
 export const FAVICON =
@@ -50,7 +59,12 @@ export const layout = (
     </header>
     <main class="wrap">${content}</main>
     <footer class="site-footer">
-      <div class="wrap">© ${new Date().getFullYear()} LH</div>
+      <div class="wrap">
+        <span>© ${new Date().getFullYear()} LH</span>
+        <span class="site-runtime" data-runtime data-since="${SITE.since}">
+          已运行 ${formatUptime(Date.parse(SITE.since))}
+        </span>
+      </div>
     </footer>
     <script>${raw(clientJs)}</script>
   </body>
