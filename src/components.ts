@@ -24,24 +24,42 @@ export const FAVICON =
 const inlineThemeScript =
   "try{const t=localStorage.getItem('color-scheme');if(t==='light'||t==='dark')document.querySelector('meta[name=\"color-scheme\"]').content=t}catch{}"
 
-export const layout = (
-  title: string,
-  content: ReturnType<typeof html>,
-  description = SITE.description,
-) => html`<!doctype html>
+export type Site = { url: URL; nonce: string }
+
+export type Page = Site & {
+  title: string
+  description?: string
+  noindex?: boolean
+  type?: 'website' | 'article'
+}
+
+export const layout = (page: Page, content: ReturnType<typeof html>) => {
+  const description = page.description || SITE.description
+  const canonical = page.url.href
+  const title = page.title === SITE.title ? page.title : `${page.title} · ${SITE.title}`
+  return html`<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <script>${raw(inlineThemeScript)}</script>
+    <script nonce="${page.nonce}">${raw(inlineThemeScript)}</script>
     <meta name="description" content="${description}" />
-    <title>${title === SITE.title ? title : `${title} · ${SITE.title}`}</title>
+    ${page.noindex && html`<meta name="robots" content="noindex" />`}
+    <link rel="canonical" href="${canonical}" />
+    <meta property="og:type" content="${page.type ?? 'website'}" />
+    <meta property="og:site_name" content="${SITE.title}" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${description}" />
+    <meta property="og:url" content="${canonical}" />
+    <meta name="twitter:card" content="summary" />
+    <title>${title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="${SITE.title}" href="/feed.xml" />
-    <style>${raw(css)}</style>
+    <style nonce="${page.nonce}">${raw(css)}</style>
   </head>
   <body>
+    <a class="skip-link" href="#main">跳到主内容</a>
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/" aria-label="首页">${raw(FAVICON)}</a>
@@ -58,7 +76,7 @@ export const layout = (
         </nav>
       </div>
     </header>
-    <main class="wrap">${content}</main>
+    <main class="wrap" id="main">${content}</main>
     <footer class="site-footer">
       <div class="wrap">
         <span>© ${new Date().getFullYear()} ${SITE.title}</span>
@@ -67,9 +85,10 @@ export const layout = (
         </span>
       </div>
     </footer>
-    <script>${raw(clientJs)}</script>
+    <script nonce="${page.nonce}">${raw(clientJs)}</script>
   </body>
 </html>`
+}
 
 export const tagLinks = (tags: string[]) =>
   raw(

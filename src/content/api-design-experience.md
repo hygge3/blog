@@ -5,7 +5,7 @@ description: 在设计 RESTful API 时，应参考领域模型来构建路径结
 tags: API, REST
 ---
 
-![图示](/img/api-design.gif)
+![图示](/img/api-design.webp)
 
 ## 1 领域模型
 

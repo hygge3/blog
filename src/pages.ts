@@ -1,5 +1,6 @@
 import { html, raw } from 'hono/html'
 import aboutMd from './about.md?raw'
+import otherMd from './other.md?raw'
 import {
   SITE,
   layout,
@@ -9,18 +10,30 @@ import {
   searchForm,
   tagLinks,
   tocBlock,
+  type Site,
 } from './components'
 import { renderMarkdown } from './markdown'
 import { archiveByYear, findByTag, posts, searchPosts, type Post } from './posts'
 
 const PAGE_SIZE = 4
 
-export const homePage = (rawPage?: string) => {
+// 正文只在部署后变化，渲染结果可在 Worker 实例内复用
+const rendered = new Map<string, ReturnType<typeof renderMarkdown>>()
+const renderCached = (key: string, body: string) => {
+  let result = rendered.get(key)
+  if (!result) {
+    result = renderMarkdown(body)
+    rendered.set(key, result)
+  }
+  return result
+}
+
+export const homePage = (site: Site, rawPage?: string) => {
   const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE))
   const page = Math.min(totalPages, Math.max(1, Number(rawPage) || 1))
   const items = posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
   return layout(
-    SITE.title,
+    { ...site, title: SITE.title },
     html`<section class="hero">
         <h1 class="hitokoto" data-hitokoto>${SITE.title}</h1>
         <p class="lead" data-hitokoto-from>${SITE.description}</p>
@@ -29,13 +42,18 @@ export const homePage = (rawPage?: string) => {
   )
 }
 
-export const postPage = (post: Post) => {
+export const postPage = (post: Post, site: Site) => {
   const index = posts.indexOf(post)
   const newer = posts[index - 1]
   const older = posts[index + 1]
-  const rendered = renderMarkdown(post.body)
+  const rendered = renderCached(`post:${post.slug}`, post.body)
   return layout(
-    post.title,
+    {
+      ...site,
+      title: post.title,
+      description: post.description || SITE.description,
+      type: 'article',
+    },
     html`<div class="reading-progress" aria-hidden="true"></div>
       <div class="post-layout">
         ${rendered.toc.length > 0 && html`<aside class="post-aside">${tocBlock(rendered.toc)}</aside>`}
@@ -58,14 +76,13 @@ export const postPage = (post: Post) => {
           ${postNav(older, newer)}
         </div>
       </div>`,
-    post.description || SITE.description,
   )
 }
 
-export const searchPage = (q: string) => {
+export const searchPage = (q: string, site: Site) => {
   const hits = searchPosts(q)
   return layout(
-    q ? `搜索：${q}` : '搜索',
+    { ...site, title: q ? `搜索：${q}` : '搜索', noindex: true },
     html`<p class="back"><a href="/">← 返回首页</a></p>
       <h1>搜索</h1>
       ${searchForm(q)}
@@ -76,10 +93,10 @@ export const searchPage = (q: string) => {
   )
 }
 
-export const tagPage = (tag: string) => {
+export const tagPage = (tag: string, site: Site) => {
   const items = findByTag(tag)
   return layout(
-    `标签：${tag}`,
+    { ...site, title: `标签：${tag}` },
     html`<p class="back"><a href="/">← 返回首页</a></p>
       <h1>${tag}</h1>
       <p class="meta">${items.length} 篇文章</p>
@@ -87,10 +104,10 @@ export const tagPage = (tag: string) => {
   )
 }
 
-export const archivePage = () => {
+export const archivePage = (site: Site) => {
   const years = archiveByYear()
   return layout(
-    '归档',
+    { ...site, title: '归档' },
     html`<h1>归档</h1>
       <p class="lead">共 ${posts.length} 篇文章</p>
       ${raw(
@@ -117,46 +134,26 @@ export const archivePage = () => {
   )
 }
 
-export const aboutPage = () => {
-  const rendered = renderMarkdown(aboutMd)
-  return layout('关于', html`<article class="article-body">${raw(rendered.html)}</article>`)
+export const aboutPage = (site: Site) => {
+  const rendered = renderCached('about', aboutMd)
+  return layout(
+    { ...site, title: '关于' },
+    html`<article class="article-body">${raw(rendered.html)}</article>`,
+  )
 }
 
-export const otherPage = () =>
-  layout(
-    '其他',
+export const otherPage = (site: Site) => {
+  const rendered = renderCached('other', otherMd)
+  return layout(
+    { ...site, title: '其他' },
     html`<p class="back"><a href="/">← 返回首页</a></p>
-      <h1>其他</h1>
-      <div class="article-body">
-        <h2>网站收藏</h2>
-        <ul>
-          <li>
-            <a href="https://zufang.ababtools.com" target="_blank" rel="noopener noreferrer">
-              城市租房生存指南
-            </a>
-          </li>
-          <li>
-            <a href="https://bk.0x0.cat" target="_blank" rel="noopener noreferrer">
-              互联网沟通指北 · BeKind
-            </a>
-          </li>
-          <li>
-            <a href="https://r0exper.github.io/say-it-well/" target="_blank" rel="noopener noreferrer">
-              好好说话｜网络热梗表达词典与沟通指南
-            </a>
-          </li>
-          <li>
-            <a href="https://psa-archive.pages.dev/" target="_blank" rel="noopener noreferrer">
-              童年电视公益广告大全｜1939—2026老片原片免费在线看
-            </a>
-          </li>
-        </ul>
-      </div>`,
+      <article class="article-body">${raw(rendered.html)}</article>`,
   )
+}
 
-export const notFoundPage = () =>
+export const notFoundPage = (site: Site) =>
   layout(
-    '404',
+    { ...site, title: '404', noindex: true },
     html`<p class="back"><a href="/">← 返回首页</a></p>
       <h1>404</h1>
       <p>页面不存在。</p>`,

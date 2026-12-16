@@ -42,6 +42,21 @@
   box-sizing: border-box;
 }
 
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;

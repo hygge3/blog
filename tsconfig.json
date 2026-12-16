@@ -6,6 +6,7 @@
     "lib": ["ES2022"],
     "types": ["vite/client", "@cloudflare/workers-types"],
     "strict": true,
+    "noUncheckedIndexedAccess": true,
     "noEmit": true,
     "skipLibCheck": true
   },

@@ -1,12 +1,13 @@
 {
-  "name": "bolg",
+  "name": "blog",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "check": "tsc --noEmit",
-    "deploy": "vite build && wrangler deploy"
+    "deploy": "vite build && wrangler deploy",
+    "test": "vitest run"
   },
   "dependencies": {
     "highlight.js": "^11.13.0",
@@ -19,6 +20,7 @@
     "@hono/vite-dev-server": "^0.26.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
+    "vitest": "^5.1.2",
     "wrangler": "^4.0.0"
   },
   "overrides": {

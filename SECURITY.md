@@ -1,21 +1,17 @@
 # Security Policy
 
-## Supported Versions
+## 支持范围
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+只有 `main` 分支的最新代码和线上最新部署会收到安全修复，旧版本不再单独维护。
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## 报告漏洞
 
-## Reporting a Vulnerability
+请通过 GitHub 仓库的 **Security → Report a vulnerability**（私密 Security Advisory）提交，不要开公开 issue。
 
-Use this section to tell people how to report a vulnerability.
+报告中请包含：
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+- 复现步骤或最小复现
+- 受影响的页面、接口或版本
+- 影响说明（例如信息泄露、XSS、拒绝服务）
+
+收到后会尽快确认，并在修复发布后同步处理进展。
