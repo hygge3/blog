@@ -24,7 +24,6 @@ export const homePage = (rawPage?: string) => {
     html`<section class="hero">
         <h1 class="hitokoto" data-hitokoto>${SITE.title}</h1>
         <p class="lead" data-hitokoto-from>${SITE.description}</p>
-        ${searchForm()}
       </section>
       ${postList(items, '还没有文章。')} ${pagination(page, totalPages)}`,
   )

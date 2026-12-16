@@ -141,6 +141,17 @@ main.wrap {
   text-decoration: none;
 }
 
+.site-header .search {
+  width: 8rem;
+}
+
+.site-header .search input {
+  min-width: 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -868,8 +879,12 @@ main.wrap:has(.post-layout) {
   }
 
   .site-header nav {
-    gap: 0.8rem;
+    gap: 0.6rem;
     font-size: 0.84rem;
+  }
+
+  .site-header .search {
+    width: 5.5rem;
   }
 
   .article-head h1 {

@@ -37,7 +37,7 @@ export const layout = (
       <div class="wrap">
         <a class="brand" href="/">LH</a>
         <nav>
-          <a href="/search">搜索</a>
+          ${searchForm()}
           <a href="/archive">归档</a>
           <a href="/about">关于</a>
           <a href="/feed.xml">RSS</a>
