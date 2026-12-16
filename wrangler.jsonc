@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "bolg",
+  "name": "blog",
   "main": "dist/index.js",
   "assets": {
     "directory": "./public"

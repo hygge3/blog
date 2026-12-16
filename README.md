@@ -47,7 +47,7 @@ npx wrangler login
 npm run deploy
 ```
 
-首次部署会在账号下创建名为 `bolg` 的 Worker。自定义域名在 Cloudflare 控制台的 Worker 设置里绑定，或在 `wrangler.jsonc` 加 `routes`。
+首次部署会在账号下创建名为 `blog` 的 Worker。自定义域名在 Cloudflare 控制台的 Worker 设置里绑定，或在 `wrangler.jsonc` 加 `routes`。
 
 ## 结构
 
