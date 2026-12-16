@@ -145,6 +145,11 @@ export const otherPage = () =>
               好好说话｜网络热梗表达词典与沟通指南
             </a>
           </li>
+          <li>
+            <a href="https://psa-archive.pages.dev/" target="_blank" rel="noopener noreferrer">
+              童年电视公益广告大全｜1939—2026老片原片免费在线看
+            </a>
+          </li>
         </ul>
       </div>`,
   )
