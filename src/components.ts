@@ -44,7 +44,7 @@ export const layout = (
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">LH</a>
+        <a class="brand" href="/" aria-label="首页">${raw(FAVICON)}</a>
         <nav>
           ${searchForm()}
           <a href="/archive">归档</a>
