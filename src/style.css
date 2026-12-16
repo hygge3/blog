@@ -11,7 +11,7 @@
   --code-bg: light-dark(#f5f5f2, #151514);
   --radius: 12px;
   --pad-x: 1.25rem;
-  --wrap: 42rem;
+  --wrap: 48rem;
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
     sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -430,19 +430,19 @@ main > :not(.post-list):not(.reading-progress),
 /* article */
 
 main.wrap:has(.post-layout) {
-  max-width: calc(74rem + 2 * var(--pad-x));
+  max-width: calc(80rem + 2 * var(--pad-x));
 }
 
 .post-layout {
   display: grid;
-  grid-template-columns: 13rem minmax(0, 42rem) 13rem;
+  grid-template-columns: 13rem minmax(0, 48rem) 13rem;
   gap: 3rem;
   align-items: start;
   justify-content: center;
 }
 
 .post-layout:not(:has(.post-aside)) {
-  grid-template-columns: minmax(0, 42rem);
+  grid-template-columns: minmax(0, 48rem);
   justify-content: center;
 }
 
@@ -888,9 +888,9 @@ main.wrap:has(.post-layout) {
   }
 }
 
-@media (max-width: 1184px) {
+@media (max-width: 1280px) {
   .post-layout {
-    grid-template-columns: minmax(0, 42rem);
+    grid-template-columns: minmax(0, 48rem);
     justify-content: center;
     gap: 0.5rem;
   }
