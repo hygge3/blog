@@ -5,6 +5,7 @@ import {
   archivePage,
   homePage,
   notFoundPage,
+  otherPage,
   postPage,
   searchPage,
   tagPage,
@@ -35,6 +36,8 @@ app.get('/tags/:tag', (c) => c.html(tagPage(c.req.param('tag'))))
 app.get('/archive', (c) => c.html(archivePage()))
 
 app.get('/about', (c) => c.html(aboutPage()))
+
+app.get('/other', (c) => c.html(otherPage()))
 
 app.get('/favicon.svg', (c) =>
   c.body(FAVICON, 200, {

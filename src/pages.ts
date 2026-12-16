@@ -122,6 +122,28 @@ export const aboutPage = () => {
   return layout('关于', html`<article class="article-body">${raw(rendered.html)}</article>`)
 }
 
+export const otherPage = () =>
+  layout(
+    '其他',
+    html`<p class="back"><a href="/">← 返回首页</a></p>
+      <h1>其他</h1>
+      <div class="article-body">
+        <h2>网站收藏</h2>
+        <ul>
+          <li>
+            <a href="https://zufang.ababtools.com" target="_blank" rel="noopener noreferrer">
+              https://zufang.ababtools.com
+            </a>
+          </li>
+          <li>
+            <a href="https://bk.0x0.cat" target="_blank" rel="noopener noreferrer">
+              https://bk.0x0.cat
+            </a>
+          </li>
+        </ul>
+      </div>`,
+  )
+
 export const notFoundPage = () =>
   layout(
     '404',
