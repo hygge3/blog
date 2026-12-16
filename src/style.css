@@ -206,6 +206,29 @@ main.wrap {
   font-size: 1.05rem;
 }
 
+.hitokoto::after {
+  content: '';
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-left: 0.12em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hitokoto::after {
+    display: none;
+  }
+}
+
 .meta,
 .post-meta {
   color: var(--muted);

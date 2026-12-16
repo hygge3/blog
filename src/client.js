@@ -74,3 +74,44 @@ if (headings.length > 0 && 'IntersectionObserver' in window) {
   )
   headings.forEach((heading) => observer.observe(heading))
 }
+
+const quoteEl = document.querySelector('[data-hitokoto]')
+if (quoteEl) {
+  const sourceEl = document.querySelector('[data-hitokoto-from]')
+  const today = new Date().toLocaleDateString('en-CA')
+  let cached = null
+  try {
+    cached = JSON.parse(localStorage.getItem('hitokoto') ?? 'null')
+  } catch {}
+
+  const showQuote = async (data) => {
+    if (!data?.hitokoto) return
+    if (sourceEl && data.from) {
+      sourceEl.textContent = `—— ${data.from_who ? `${data.from_who} · ` : ''}${data.from}`
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      quoteEl.textContent = data.hitokoto
+      return
+    }
+    quoteEl.textContent = ''
+    for (const char of data.hitokoto) {
+      quoteEl.textContent += char
+      await new Promise((resolve) => setTimeout(resolve, 70))
+    }
+  }
+
+  ;(async () => {
+    if (cached?.date === today && cached.data?.hitokoto) return showQuote(cached.data)
+    try {
+      const res = await fetch('https://international.v1.hitokoto.cn/?encode=json')
+      if (!res.ok) throw new Error('hitokoto request failed')
+      const data = await res.json()
+      try {
+        localStorage.setItem('hitokoto', JSON.stringify({ date: today, data }))
+      } catch {}
+      await showQuote(data)
+    } catch {
+      if (cached?.data?.hitokoto) await showQuote(cached.data)
+    }
+  })()
+}

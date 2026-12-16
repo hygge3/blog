@@ -5,7 +5,7 @@ import clientJs from './client.js?raw'
 import css from './style.css?inline'
 
 export const SITE = {
-  title: 'bolg',
+  title: '每日一句名言',
   description: '记录想法的地方',
 }
 
