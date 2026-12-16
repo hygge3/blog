@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bolg",
+  "main": "dist/index.js",
+  "assets": {
+    "directory": "./public"
+  },
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  }
+}
