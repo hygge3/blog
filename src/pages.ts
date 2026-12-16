@@ -66,7 +66,7 @@ export const searchPage = (q: string) => {
   const hits = searchPosts(q)
   return layout(
     q ? `搜索：${q}` : '搜索',
-    html`<p class="back"><a href="/">← ${SITE.title}</a></p>
+    html`<p class="back"><a href="/">← 返回首页</a></p>
       <h1>搜索</h1>
       ${searchForm(q)}
       ${q
@@ -80,7 +80,7 @@ export const tagPage = (tag: string) => {
   const items = findByTag(tag)
   return layout(
     `标签：${tag}`,
-    html`<p class="back"><a href="/">← ${SITE.title}</a></p>
+    html`<p class="back"><a href="/">← 返回首页</a></p>
       <h1>${tag}</h1>
       <p class="meta">${items.length} 篇文章</p>
       ${postList(items, '这个标签下还没有文章。')}`,
@@ -125,7 +125,7 @@ export const aboutPage = () => {
 export const notFoundPage = () =>
   layout(
     '404',
-    html`<p class="back"><a href="/">← ${SITE.title}</a></p>
+    html`<p class="back"><a href="/">← 返回首页</a></p>
       <h1>404</h1>
       <p>页面不存在。</p>`,
   )
