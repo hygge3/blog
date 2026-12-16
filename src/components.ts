@@ -37,8 +37,8 @@ export const layout = (
       <div class="wrap">
         <a class="brand" href="/">LH</a>
         <nav>
-          <a href="/archive">归档</a>
           <a href="/search">搜索</a>
+          <a href="/archive">归档</a>
           <a href="/about">关于</a>
           <a href="/feed.xml">RSS</a>
           <button class="theme-toggle" type="button" hidden aria-label="切换主题">
