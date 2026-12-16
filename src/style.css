@@ -205,7 +205,7 @@ main.wrap {
   margin: 0.75rem 0 1.75rem;
   color: var(--muted);
   font-size: 1.05rem;
-  text-align: left;
+  text-align: right;
 }
 
 .hitokoto::after {
