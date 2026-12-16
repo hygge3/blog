@@ -50,7 +50,7 @@ export const layout = (
     </header>
     <main class="wrap">${content}</main>
     <footer class="site-footer">
-      <div class="wrap">© ${new Date().getFullYear()} ${SITE.title}</div>
+      <div class="wrap">© ${new Date().getFullYear()} LH</div>
     </footer>
     <script>${raw(clientJs)}</script>
   </body>
