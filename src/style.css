@@ -175,13 +175,21 @@ main > :not(.post-list):not(.reading-progress),
 }
 
 .site-header nav a {
+  padding-block: 0.4rem;
+  margin-block: -0.4rem;
   color: var(--muted);
+  white-space: nowrap;
   transition: color 0.15s;
 }
 
 .site-header nav a:hover {
   color: var(--fg);
   text-decoration: none;
+}
+
+.site-header nav a[aria-current='page'] {
+  color: var(--fg);
+  font-weight: 500;
 }
 
 .site-header .search {
@@ -951,8 +959,19 @@ main.wrap:has(.post-layout) {
     padding-bottom: 3.5rem;
   }
 
+  .site-header .wrap {
+    height: auto;
+    min-height: 3.6rem;
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
   .site-header nav {
-    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem 0.75rem;
     font-size: 0.84rem;
   }
 

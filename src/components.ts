@@ -33,10 +33,14 @@ export type Page = Site & {
   type?: 'website' | 'article'
 }
 
+const isCurrent = (url: URL, href: string) =>
+  href === '/' ? url.pathname === '/' : url.pathname === href || url.pathname.startsWith(`${href}/`)
+
 export const layout = (page: Page, content: ReturnType<typeof html>) => {
   const description = page.description || SITE.description
   const canonical = page.url.href
   const title = page.title === SITE.title ? page.title : `${page.title} · ${SITE.title}`
+  const current = (href: string) => (isCurrent(page.url, href) ? raw('aria-current="page"') : '')
   return html`<!doctype html>
 <html lang="zh-CN">
   <head>
@@ -63,11 +67,11 @@ export const layout = (page: Page, content: ReturnType<typeof html>) => {
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/" aria-label="首页">${raw(FAVICON)}</a>
-        <nav>
+        <nav aria-label="主导航">
           ${searchForm()}
-          <a href="/archive">归档</a>
-          <a href="/about">关于</a>
-          <a href="/other">其他</a>
+          <a href="/archive" ${current('/archive')}>归档</a>
+          <a href="/about" ${current('/about')}>关于</a>
+          <a href="/other" ${current('/other')}>其他</a>
           <a href="/feed.xml">RSS</a>
           <button class="theme-toggle" type="button" hidden aria-label="切换主题">
             <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>

@@ -46,16 +46,25 @@ document.addEventListener('click', async (event) => {
   if (!button) return
   const code = button.closest('.code-block')?.querySelector('code')
   if (!code) return
+  const label = (text) => {
+    button.textContent = text
+    button.setAttribute('aria-label', text)
+  }
   try {
     await navigator.clipboard.writeText(code.textContent ?? '')
-    button.textContent = '已复制'
+    label('已复制')
   } catch {
-    button.textContent = '复制失败'
+    label('复制失败')
   }
-  setTimeout(() => (button.textContent = '复制'), 1500)
+  setTimeout(() => label('复制'), 1500)
 })
 
 const tocLinks = [...document.querySelectorAll('.toc a')]
+
+// 窄屏下目录在正文之前，默认收起避免把文章挤下去
+const tocDetails = document.querySelector('.post-aside .toc')
+if (tocDetails && matchMedia('(max-width: 1280px)').matches) tocDetails.removeAttribute('open')
+
 const headings = tocLinks
   .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
   .filter(Boolean)
@@ -114,6 +123,17 @@ if (quoteEl) {
       if (cached?.data?.hitokoto) await showQuote(cached.data)
     }
   })()
+}
+
+const progressEl = document.querySelector('.reading-progress')
+if (progressEl && !CSS.supports('animation-timeline: scroll()')) {
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight
+    progressEl.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`
+  }
+  addEventListener('scroll', update, { passive: true })
+  addEventListener('resize', update)
+  update()
 }
 
 const runtimeEl = document.querySelector('[data-runtime]')
